@@ -62,4 +62,5 @@
         </div>
     @endforelse
 </div>
+<div class="mt-3">{{ $cars->links() }}</div>
 @endsection
