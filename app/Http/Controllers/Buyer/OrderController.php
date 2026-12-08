@@ -45,11 +45,13 @@ class OrderController extends Controller
         // karena KTP adalah data pribadi
         $data['document'] = $request->file('document')->store('ktp', 'local');
 
+
         $order = $car->orders()->create($data + ['user_id' => $request->user()->id]);
 
         if (! $request->user()->phone) {
             $request->user()->update(['phone' => $data['phone']]);
         }
+
 
         // BAB 13: email ke buyer lewat queue, notifikasi (email + database) ke semua admin
         KirimEmailPesanan::dispatch($order);
