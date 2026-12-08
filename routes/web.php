@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/galeri', [HomeController::class, 'galeri'])->name('galeri');
 Route::get('/mobil/{car}', [HomeController::class, 'show'])->name('cars.show'); // {car} = slug (BAB 12)
-Route::get('/admin/orders/export', [OrderController::class, 'export'])->name('admin.orders.export');
+Route::get('/admin/orders/export', [Admin\OrderController::class, 'export'])->name('admin.orders.export');
 
 // Halaman login & daftar hanya untuk yang belum login
 Route::middleware('guest')->group(function () {
@@ -49,18 +49,18 @@ Route::middleware(['auth', 'isBuyer'])->prefix('saya')->name('buyer.')->group(fu
 Route::middleware(['auth', 'isAdmin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dasboard');
 
-    Route::resource('/brands', BrandController::class)->except('show');
+    Route::resource('brands', Admin\BrandController::class)->except('show');
 
     // Rute khusus diletakkan SEBELUM resource agar tidak tertangkap {car}
-    Route::get('cars/template', [CarController::class, 'template'])->name('cars.template');
-    Route::post('cars/import', [CarController::class, 'import'])->name('cars.import');
-    Route::post('cars/{car}/photos', [CarController::class, 'storePhotos'])->name('cars.photos.store');
-    Route::delete('photos/{photo}', [CarController::class, 'destroyPhoto'])->name('photos.destroy');
-    Route::resource('cars', CarController::class)->except('show');
+    Route::get('cars/template', [Admin\CarController::class, 'template'])->name('cars.template');
+    Route::post('cars/import', [Admin\CarController::class, 'import'])->name('cars.import');
+    Route::post('cars/{car}/photos', [Admin\CarController::class, 'storePhotos'])->name('cars.photos.store');
+    Route::delete('photos/{photo}', [Admin\CarController::class, 'destroyPhoto'])->name('photos.destroy');
+    Route::resource('cars', Admin\CarController::class)->except('show');
 
-    Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
-    Route::put('orders/{order}', [OrderController::class, 'update'])->name('orders.update');
-    Route::get('orders/{order}/ktp', [OrderController::class, 'document'])->name('orders.document');
+    Route::get('orders', [Admin\OrderController::class, 'index'])->name('orders.index');
+    Route::put('orders/{order}', [Admin\OrderController::class, 'update'])->name('orders.update');
+    Route::get('orders/{order}/ktp', [Admin\OrderController::class, 'document'])->name('orders.document');
 
-    Route::resource('users', UserController::class)->except('show');
+    Route::resource('users', Admin\UserController::class)->except('show');
 });
