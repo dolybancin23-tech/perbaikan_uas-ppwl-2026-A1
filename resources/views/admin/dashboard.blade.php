@@ -20,7 +20,7 @@
                 <div class="card-body d-flex align-items-center gap-2">
                     <i class="bi {{ $ikon }} fs-2 text-{{ $warna }}"></i>
                     <div>
-                        <div class="fs-2 fw-semibold text-body">{{ $nilai }}</div>
+                        <div class="fs-5 fw-semibold text-body">{{ $nilai }}</div>
                         <div class="small text-muted">{{ $label }}</div>
                     </div>
                 </div>
