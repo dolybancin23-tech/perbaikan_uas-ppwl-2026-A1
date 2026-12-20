@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\CarController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 
 /*
 | BAB 2 (Routing). Rute dibagi menjadi 3 sisi:
@@ -23,9 +24,10 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/galeri', [HomeController::class, 'galeri'])->name('galeri');
 Route::get('/mobil/{car}', [HomeController::class, 'show'])->name('cars.show'); // {car} = slug (BAB 12)
 
+
 // Halaman login & daftar hanya untuk yang belum login
 Route::middleware('guest')->group(function () {
-    Route::get('/', [AuthController::class, 'showLogin'])->name('login');
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
     Route::get('/daftar', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/daftar', [AuthController::class, 'register']);
@@ -49,8 +51,8 @@ Route::middleware(['auth', 'isBuyer'])->prefix('saya')->name('buyer.')->group(fu
 
 // ===== 3. Sisi ADMIN =====
 Route::middleware(['auth', 'isAdmin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dasboard');
-    Route::get('/admin/orders/export', [Admin\OrderController::class, 'export'])->name('orders.export');
+    Route::get('/dashboard', [ AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/orders/export', [Admin\OrderController::class, 'export'])->name('orders.export');
 
     Route::resource('brands', Admin\BrandController::class)->except('show');
 

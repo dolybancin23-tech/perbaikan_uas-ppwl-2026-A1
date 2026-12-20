@@ -3,11 +3,11 @@
 @section('title', $brand->exists ? 'Edit Merek' : 'Tambah Merek')
 
 @section('content')
-@include('partials.flash')
+@include('partials.errors')
 
-<div class="alert">
+{{-- <div class="alert">
     @if()
-</div>
+</div> --}}
 <div class="row justify-content-center">
     <div class="col-md-6">
         <h3>{{ $brand->exists ? 'Edit Merek' : 'Tambah Merek' }}</h3>

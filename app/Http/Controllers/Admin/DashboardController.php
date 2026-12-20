@@ -17,12 +17,13 @@ class DashboardController extends Controller
             'tersedia'       => Car::where('status', 'tersedia')->count(),
             'pesanan_baru'   => Order::where('status', 'Pending')->count(),
             'buyer'          => User::where('role', 'buyer')->count(),
-            'total_mobil'   => Car::where('status', 'tersedia')->sum()
+            'total_mobil'   => Car::where('status', 'tersedia')->count(),
+            'total_nilai_mobil' => Car::where('status', 'tersedia')->sum('price')
         ];
 
         $pesananTerbaru = Order::with('user', 'car.brand')->latest()->take(5)->get();
         $notifikasi = $request->user()->notifications()->latest()->take(8)->get();
 
-        return view('admin.dashboard', compact('statistik', 'pesananTerbaru', 'notifikasi', 'total_mobil'));
+        return view('admin.dashboard', compact('statistik', 'pesananTerbaru', 'notifikasi'));
     }
 }

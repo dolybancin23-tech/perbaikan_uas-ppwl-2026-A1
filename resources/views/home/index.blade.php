@@ -26,8 +26,14 @@
                 <option @selected(request('transmisi') === $t)>{{ $t }}</option>
             @endforeach
         </select>
+        <select name="bahan_bakar" class="form-select w-auto">
+            <option value="">Semua jenis bahan bakar</option>
+            @foreach (\App\Models\Car::BAHAN_BAKAR as $b)
+                <option @selected(request('bahan_bakar') === $b)>{{ $b }}</option>
+            @endforeach
+        </select>
         <button class="btn btn-primary"><i class="bi bi-search"></i> Cari</button>
-        @if (request()->hasAny(['q', 'merek', 'transmisi']))
+        @if (request()->hasAny(['q', 'merek', 'transmisi', 'bahan_bakar']))
             <a href="{{ route('home') }}" class="btn btn-outline-secondary">Reset</a>
         @endif
     </form>
@@ -35,7 +41,7 @@
 
 <div class="row g-4">
     @forelse ($cars as $car)
-        <div class="col-sm-6 col-lg-3">
+        <div class="col-sm-6 col-lg-4">
             <div class="card h-100 shadow-sm border-0">
                 <a href="{{ route('cars.show', $car) }}">
                     <img src="{{ $car->photo_url }}" class="card-img-top" alt="{{ $car->nama_lengkap }}" loading="lazy">
